@@ -2,40 +2,41 @@
 
 **Machine learning · Data engineering · Analytics**
 
-I'm a Computer Engineering graduate from the University of Mumbai, pursuing **PGCP-BDA at C-DAC Kharghar**. I work with Python and SQL to investigate data quality and build features from transaction histories.
+Computer Engineering graduate from the University of Mumbai, pursuing **PGCP-BDA at C-DAC Kharghar**. Open to full-time, entry-level roles in Mumbai, Pune and remotely across India.
 
-I'm looking for a **full-time, entry-level role in India**. [Connect with me on LinkedIn](https://www.linkedin.com/in/suyash-garje/)
+**[View my project portfolio (PDF)](https://github.com/suyashgarje02/suyashgarje02/blob/main/Suyash-Garje-ML-Data-Portfolio.pdf)** · [Connect on LinkedIn](https://www.linkedin.com/in/suyash-garje/)
 
-## Selected projects
+## [PowerPulse](https://github.com/CDAC-TEAM-10/PowerPulse) · Predicting energy use and peak overload
 
-### [PowerPulse · Predicting building energy use and peak overload](https://github.com/CDAC-TEAM-10/PowerPulse)
+For this C-DAC team hackathon, I built the original neural networks in scikit-learn. The team compared them with a variant that used shared preprocessing on the same 20% holdout set.
 
-For this C-DAC team hackathon, I worked on the original neural network models. I used scikit-learn’s MLPRegressor to predict daily energy use and MLPClassifier to estimate the probability of peak overload. Both pipelines use feature scaling and early stopping.
+| Prediction | Metric | My original models | Shared variant |
+| --- | --- | ---: | ---: |
+| Daily energy use | R² | 0.9716 | **0.9872** |
+| Peak overload risk | ROC-AUC | **0.7427** | 0.7344 |
 
-On the **20% holdout set**, the original models achieved **R² of 0.9716** for energy use and **ROC-AUC of 0.7427** for overload risk.
+The shared variant predicted energy use more accurately. My original classifier ranked overload risk slightly better on this split. I'd check whether that small advantage holds across folds before choosing a model for alerts.
 
-[View the neural network code](https://github.com/CDAC-TEAM-10/PowerPulse/blob/main/src/models/ann.py) · [Compare holdout results](https://github.com/CDAC-TEAM-10/PowerPulse/blob/main/docs/ANN_COMPARISON.md)
+[Inspect the neural networks](https://github.com/CDAC-TEAM-10/PowerPulse/blob/main/src/models/ann.py#L112-L163) · [Review the experiment and limitations](https://github.com/CDAC-TEAM-10/PowerPulse/blob/main/docs/ANN_COMPARISON.md)
 
-### [Indian e-commerce · Can we trust the reported return rate?](https://github.com/suyashgarje02/indian-ecommerce-eda)
+## Data analysis
 
-After removing 30,000 exact duplicates from **2.03 million rows**, I found that the order status and return flag disagreed on **650,413 records (32.52%)**. I kept both fields and documented why the return rate should be treated as provisional.
+### [Consumer lending](https://github.com/suyashgarje02/consumer-lending-risk-eda) · How do you avoid counting one applicant several times?
 
-The Python script checks for duplicates across file chunks. It keeps distinct rows that share a transaction ID so they can be investigated separately.
+I aggregated previous applications by applicant ID before joining them to the current applications. A one-to-one check guarded against duplicates, and a left join kept people with no prior applications. Previous refusals were associated with more repayment difficulties in this dataset.
 
-[Read the one-page summary](https://github.com/suyashgarje02/indian-ecommerce-eda/blob/main/reports/executive-summary.pdf) · [Inspect the cleaning code](https://github.com/suyashgarje02/indian-ecommerce-eda/blob/main/scripts/data_cleaning.py)
+[Check the join](https://github.com/suyashgarje02/consumer-lending-risk-eda/blob/main/Consumer_Lending_Risk_Submission_Package/Consumer_Lending_Risk_Analysis.py#L359-L364) · [Read the findings](https://github.com/suyashgarje02/consumer-lending-risk-eda#key-findings)
 
-### [Consumer lending · What does prior loan history tell us?](https://github.com/suyashgarje02/consumer-lending-risk-eda)
+### [Indian e-commerce](https://github.com/suyashgarje02/indian-ecommerce-eda) · Can we trust the return rate?
 
-I calculated approval and refusal rates per applicant before joining loan history to applicant records. A one-to-one check on the join protects against counting a person multiple times.
+I processed **2.03 million rows** in chunks and removed 30,000 exact duplicates. Order status and the return flag conflicted on **32.52%** of the remaining records. I preserved both fields and flagged the return rate as provisional.
 
-Applicants with previous refusals had a higher rate of repayment difficulties in this dataset. I also examined missing credit scores and used statistical tests to compare groups.
-
-[Explore the analysis code](https://github.com/suyashgarje02/consumer-lending-risk-eda/blob/main/Consumer_Lending_Risk_Submission_Package/Consumer_Lending_Risk_Analysis.py) · [Review the findings](https://github.com/suyashgarje02/consumer-lending-risk-eda#key-findings)
+[Inspect the duplicate checks](https://github.com/suyashgarje02/indian-ecommerce-eda/blob/main/scripts/data_cleaning.py#L171-L189) · [Read the one-page summary](https://github.com/suyashgarje02/indian-ecommerce-eda/blob/main/reports/executive-summary.pdf)
 
 ## In progress
 
 **FraudShield · C-DAC team project**  
-Our team is exploring real-time UPI fraud detection using simulated PaySim transactions. My contribution focuses on exploratory analysis and feature engineering. I've examined transaction types, account balances and the imbalance between fraudulent and legitimate payments.
+My work focuses on exploratory analysis and feature engineering for fraud detection. I've examined transaction types, account balances and class imbalance in simulated PaySim transactions. The team's goal is to detect suspicious UPI payments in real time.
 
 ## Tools and learning
 
